@@ -10,6 +10,7 @@ description: Find and run ready-made data products (site scrapers, pipelines, us
 - A Store listing already covers the site or use case: search the catalog first with `alterlab_store_search` (free, keyless).
 - `alterlab_store_get` shows a listing's price, success rate and `input_schema`.
 - Quote before running: `alterlab_store_quote` returns the maximum cost; `alterlab_store_run` reserves it, bills only valid results and refunds the rest.
+- Check `health_state` in search, get and quote: `healthy`, `degraded`, `failing` or `unverified` (too few measured runs; not proven healthy). A `degraded` or `failing` listing needs `accept_degraded: true` on `alterlab_store_run`.
 - Publish your own listing with `alterlab_listing_draft_create`, `alterlab_listing_draft_test` and `alterlab_listing_publish`.
 
 Do not use when:
