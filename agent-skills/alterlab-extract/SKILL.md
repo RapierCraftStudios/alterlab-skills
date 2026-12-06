@@ -9,6 +9,7 @@ description: Extract structured JSON from any web page with AlterLab using a JSO
 
 - You know which fields you need and want them as JSON.
 - The same page layout will be read repeatedly and output must be machine-readable.
+- Extraction with `extraction_schema` runs on your own LLM key (BYOK): without one the API returns 400 `byok_key_required` and charges nothing. Add a key in the dashboard first, or use `alterlab-scrape` for the page text.
 
 Do not use when:
 

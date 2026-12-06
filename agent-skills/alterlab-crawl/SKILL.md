@@ -9,6 +9,7 @@ description: Crawl a whole website or list its URLs with AlterLab. Use when the 
 
 - You need many pages from one site, not a single URL.
 - You want the list of URLs first (map), then scrape selected pages.
+- Crawl is asynchronous: `POST /api/v1/crawl` returns 202 with a crawl id; poll `GET /api/v1/crawl/{id}` for status and results.
 
 Do not use when:
 

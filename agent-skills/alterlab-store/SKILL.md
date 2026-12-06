@@ -32,7 +32,7 @@ export ALTERLAB_API_KEY="..."  # set in your shell, not in the repo
 ### curl (quote a listing)
 
 ```bash
-curl -X POST https://api.alterlab.io/api/v1/listings/example-listing/quote \
+curl -X POST https://api.alterlab.io/api/v1/listings/maps-places/quote \
   -H "X-API-Key: $ALTERLAB_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"max_results": 100}'
@@ -41,7 +41,7 @@ curl -X POST https://api.alterlab.io/api/v1/listings/example-listing/quote \
 ### curl (run a listing)
 
 ```bash
-curl -X POST https://api.alterlab.io/api/v1/listings/example-listing/run \
+curl -X POST https://api.alterlab.io/api/v1/listings/maps-places/run \
   -H "X-API-Key: $ALTERLAB_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"input": {"query": "coffee shops in Berlin"}, "max_results": 100}'

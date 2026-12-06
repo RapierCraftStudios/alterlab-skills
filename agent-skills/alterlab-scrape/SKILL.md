@@ -63,7 +63,7 @@ curl -X POST https://api.alterlab.io/api/v1/scrape \
 curl -X POST https://api.alterlab.io/api/v1/batch \
   -H "X-API-Key: $ALTERLAB_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"urls": ["https://example.com/a", "https://example.com/b"]}'
+  -d '{"urls": [{"url": "https://example.com/a"}, {"url": "https://example.com/b"}]}'
 ```
 
 ## Helper script

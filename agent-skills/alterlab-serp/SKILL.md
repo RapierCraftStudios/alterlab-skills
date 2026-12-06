@@ -1,6 +1,6 @@
 ---
 name: alterlab-serp
-description: Get structured search-engine results (organic listings, ads, positions and related data) from Google, Bing or DuckDuckGo with AlterLab, as the engine ranks them. Use when the user asks for rankings, SERP positions, ads shown for a keyword, or results for a given country, language or device. Do not use it when you want each result page read (use alterlab-search).
+description: Get structured search-engine results (organic listings, ads, positions and related data) from Bing or DuckDuckGo with AlterLab (a Google request is served by Bing), as the engine ranks them. Use when the user asks for rankings, SERP positions, ads shown for a keyword, or results for a given country, language or device. Do not use it when you want each result page read (use alterlab-search).
 ---
 
 # Get raw search-engine results with AlterLab
@@ -9,6 +9,7 @@ description: Get structured search-engine results (organic listings, ads, positi
 
 - You need the engine's ranking itself: positions, ads, related questions.
 - Rank tracking or SEO checks for a keyword, country, language or device.
+- Engine support: Bing is the default. `search_engine: "google"` is served by Bing (`engine_used: "bing"` with an `engine_substituted` warning) and can take 25 s.
 - Over MCP `alterlab_serp` with `action=history` reads your earlier SERP queries.
 
 Do not use when:

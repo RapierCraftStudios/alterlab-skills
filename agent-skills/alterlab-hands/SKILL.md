@@ -47,7 +47,7 @@ Start a read task at `https://studio.youtube.com` with the connected session, ob
 
 ### Job application (with approval)
 
-Start a task on the employer's site and fill the form with `alterlab_task_act`. Actions that change something on the site return a pending request instead of running. Show its elicitation to the user, pass their reply to `alterlab_task_answer`, then retry the same actions unchanged. Never submit without that approval.
+Start a task on the employer's site and fill the form with `alterlab_task_act`. Actions that change something on the site return a pending request instead of running. Show its elicitation to the user. An agent key cannot approve it (`alterlab_task_answer` returns 403 `approver_required` for a write approval): the human approves in their AlterLab dashboard or the AlterLab Connect extension. Once they have, retry the same actions unchanged. Answer a question the task asks with `alterlab_task_answer`. Never submit without that approval. When the work is done, close the task with `alterlab_task_control` action `stop`; otherwise it keeps running until its TTL.
 
 ## Also available over MCP
 

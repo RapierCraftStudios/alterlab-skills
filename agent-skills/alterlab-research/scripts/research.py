@@ -5,6 +5,7 @@ import argparse
 import json
 import os
 import sys
+import urllib.error
 import urllib.request
 
 
@@ -23,8 +24,13 @@ def main() -> int:
         headers={"X-API-Key": api_key, "Content-Type": "application/json"},
         method="POST",
     )
-    with urllib.request.urlopen(request, timeout=120) as response:
-        print(json.dumps(json.loads(response.read()), indent=2))
+    try:
+        with urllib.request.urlopen(request, timeout=120) as response:
+            print(json.dumps(json.loads(response.read()), indent=2))
+    except urllib.error.HTTPError as error:
+        # Print the API's JSON reason (code, message, next step) instead of a traceback.
+        print(error.read().decode(errors="replace"), file=sys.stderr)
+        return 1
     return 0
 
 
