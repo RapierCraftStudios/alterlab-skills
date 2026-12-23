@@ -19,7 +19,7 @@ Do not use when:
 
 Set your API key in the `ALTERLAB_API_KEY` environment variable. Never paste the key into code, commands, or files you commit. Create a key at https://alterlab.io/dashboard.
 
-No key yet? `POST https://api.alterlab.io/api/v1/agent/trial` returns a free trial key with no signup (50 requests, 24 hours). Every response from a trial key then carries a claim link in the `X-AlterLab-Claim-URL` header, and the trial errors repeat it. Give that link to your human: they sign in or sign up, and the same key becomes theirs and keeps working with no reconfiguration. A free account comes with up to 5,000 free requests.
+No key yet? `POST https://api.alterlab.io/api/v1/agent/trial` returns a free trial key with no signup (50 requests, 24 hours). Every response from a trial key then carries a claim link in the `X-AlterLab-Claim-URL` header, and the trial errors repeat it. Give that link to your human: they sign in or sign up and claim the key. That replaces it: the trial key stops working, and they are shown the new key once to give to you. A free account comes with up to 5,000 free requests.
 
 With a trial key you can already show your human a verified result: `POST /api/v1/hands/preview` with `{"goal": "...", "public_url": "..."}` (public pages only, read-only, GET requests only). Each returned fact lists two or more sources, and `next_action` is an `install_hands` action stating what installing would unlock. A cap trip returns a `busy` event with `Retry-After`.
 
