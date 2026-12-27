@@ -1,5 +1,6 @@
 {
   "name": "alterlab",
+  "description": "AlterLab skills and connector for reading, searching and crawling public web pages.",
   "owner": {
     "name": "AlterLab",
     "url": "https://alterlab.io"
@@ -8,17 +9,9 @@
     {
       "name": "alterlab-skills",
       "source": "./",
-      "strict": false,
-      "description": "AlterLab Agent Skills: scrape, search, crawl, extract and monitor the web. Examples are generated from the canonical SDK snippets; the API key is read from ALTERLAB_API_KEY.",
+      "description": "Read, search and crawl public web pages from Claude. Ten skills plus the AlterLab MCP connector.",
       "homepage": "https://alterlab.io/for-ai-agents",
-      "category": "web",
-      "skills": [
-        "./agent-skills/alterlab-scrape",
-        "./agent-skills/alterlab-search",
-        "./agent-skills/alterlab-crawl",
-        "./agent-skills/alterlab-extract",
-        "./agent-skills/alterlab-monitor"
-      ]
+      "category": "web"
     }
   ]
 }
