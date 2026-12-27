@@ -1,0 +1,22 @@
+{
+  "name": "alterlab-skills",
+  "displayName": "AlterLab",
+  "version": "1.0.0",
+  "description": "Read, search and crawl public web pages from Claude. Ten skills plus the AlterLab MCP connector.",
+  "author": {
+    "name": "AlterLab",
+    "url": "https://alterlab.io"
+  },
+  "homepage": "https://alterlab.io/for-ai-agents",
+  "repository": "https://github.com/RapierCraftStudios/alterlab-skills",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://alterlab.io/privacy",
+  "keywords": ["web-scraping", "web-search", "crawler", "data-extraction", "mcp"],
+  "skills": "./agent-skills/",
+  "mcpServers": {
+    "alterlab": {
+      "type": "http",
+      "url": "https://mcp.alterlab.io/mcp"
+    }
+  }
+}
