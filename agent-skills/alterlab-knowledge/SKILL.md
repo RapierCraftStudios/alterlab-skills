@@ -1,6 +1,6 @@
 ---
 name: alterlab-knowledge
-description: Search and read AlterLab's own docs, blog and guides, free and without an API key. Use first when the user asks how to do something with AlterLab: API parameters, SDKs, MCP setup, pricing, error codes, migration from Firecrawl or ScrapingBee, or a guide for scraping a specific site. Do not use it to fetch a third-party URL (use alterlab-scrape).
+description: "Search and read AlterLab's own docs, blog and guides, free and without an API key. Use first when the user asks how to do something with AlterLab: API parameters, SDKs, MCP setup, pricing, error codes, migration from Firecrawl or ScrapingBee, or a guide for scraping a specific site. Do not use it to fetch a third-party URL (use alterlab-scrape)."
 ---
 
 # Search the AlterLab docs with AlterLab

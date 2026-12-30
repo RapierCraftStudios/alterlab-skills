@@ -1,6 +1,6 @@
 ---
 name: alterlab-hands
-description: Use the user's own logged-in accounts through AlterLab Hands: connect a site, read their own data, and act with their approval. Use when the data is behind the user's login (saved posts, analytics, applications) and a public scrape cannot reach it.
+description: "Use the user's own logged-in accounts through AlterLab Hands: connect a site, read their own data, and act with their approval. Use when the data is behind the user's login (saved posts, analytics, applications) and a public scrape cannot reach it."
 ---
 
 # Read and act on the user's own logged-in sites with AlterLab
@@ -41,6 +41,10 @@ Call `alterlab_connect` with `site` (for example `reddit.com`) and `reason`. Sho
 
 `alterlab_task_schema` returns the page's fields (label, kind, required, options, limits), submit/next/back actions, slots, tables and cart lines, and a `schema_hash` to detect page changes. Use it before filling a form.
 
+### Upload a file (with approval)
+
+Send the bytes with `alterlab_task_upload_file` (or `files` on `alterlab_task_start`); a path on the user's computer is not read. Then run an `upload` action with the field's selector, the `file_id` and the `sha256`. The result's `upload` object is the proof: the file's hash, the field it went into, the hash read back from the browser and a page screenshot. Tell the user when `verified` is false.
+
 ### YouTube analytics (read)
 
 Start a read task at `https://studio.youtube.com` with the connected session, observe the analytics page, and summarize the numbers for the user.
@@ -51,6 +55,6 @@ Start a task on the employer's site and fill the form with `alterlab_task_act`. 
 
 ## Also available over MCP
 
-Hosted MCP tools: `alterlab_connect`, `alterlab_sessions`, `alterlab_task_start`, `alterlab_task_act`, `alterlab_task_observe`, `alterlab_task_schema`, `alterlab_task_answer`, `alterlab_task_status` (scopes `hands:read` / `hands:write`; REST: `/api/v1/hands`) (server `https://mcp.alterlab.io/mcp`).
+Hosted MCP tools: `alterlab_connect`, `alterlab_sessions`, `alterlab_task_start`, `alterlab_task_act`, `alterlab_task_upload_file`, `alterlab_task_observe`, `alterlab_task_schema`, `alterlab_task_answer`, `alterlab_task_status` (scopes `hands:read` / `hands:write`; REST: `/api/v1/hands`) (server `https://mcp.alterlab.io/mcp`).
 
 Docs: https://alterlab.io/docs - API spec: https://alterlab.io/openapi.json

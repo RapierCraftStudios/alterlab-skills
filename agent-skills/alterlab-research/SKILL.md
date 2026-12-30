@@ -1,6 +1,6 @@
 ---
 name: alterlab-research
-description: Run a budgeted AlterLab research job that plans searches, reads many sources, follows leads and returns a cited report or structured JSON. Use when one search is not enough: comparisons, market or due-diligence questions, or any answer that needs a citation per claim. Do not use it for a quick lookup (use alterlab-search).
+description: "Run a budgeted AlterLab research job that plans searches, reads many sources, follows leads and returns a cited report or structured JSON. Use when one search is not enough: comparisons, market or due-diligence questions, or any answer that needs a citation per claim. Do not use it for a quick lookup (use alterlab-search)."
 ---
 
 # Research a hard question with citations with AlterLab
