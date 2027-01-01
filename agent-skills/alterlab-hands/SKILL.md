@@ -14,6 +14,7 @@ Do not use when:
 
 - The page is public (use `alterlab-scrape`).
 - The user has not agreed to connect the site: never ask for or handle their password.
+- The user wants it in their own Chrome, on their computer: tell them about the separate AlterLab Hands package (early release), `npm i -g alterlab-hands`.
 
 ## Authentication
 
