@@ -3,24 +3,47 @@
   "notGrouped": "bottom",
   "groupings": [
     {
+      "title": "Ready-to-use reports",
+      "description": "Price changes, keyword ranks and public company directories.",
+      "skills": [
+        "alterlab-price-watch",
+        "alterlab-rank-report",
+        "alterlab-lead-list"
+      ]
+    },
+    {
       "title": "Read the web",
       "description": "Get one page, many pages or named fields.",
-      "skills": ["alterlab-scrape", "alterlab-crawl", "alterlab-extract"]
+      "skills": [
+        "alterlab-scrape",
+        "alterlab-crawl",
+        "alterlab-extract"
+      ]
     },
     {
       "title": "Search and research",
       "description": "Find pages, check rankings and get answers with sources.",
-      "skills": ["alterlab-search", "alterlab-serp", "alterlab-research"]
+      "skills": [
+        "alterlab-search",
+        "alterlab-serp",
+        "alterlab-research"
+      ]
     },
     {
       "title": "Watch and automate",
       "description": "Follow changes and run ready-made data products.",
-      "skills": ["alterlab-monitor", "alterlab-store", "alterlab-hands"]
+      "skills": [
+        "alterlab-monitor",
+        "alterlab-store",
+        "alterlab-hands"
+      ]
     },
     {
       "title": "Help",
       "description": "Look up the AlterLab docs.",
-      "skills": ["alterlab-knowledge"]
+      "skills": [
+        "alterlab-knowledge"
+      ]
     }
   ]
 }

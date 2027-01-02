@@ -9,7 +9,7 @@
     {
       "name": "alterlab-skills",
       "source": "./",
-      "description": "Read, search and crawl public web pages from Claude. Ten skills plus the AlterLab MCP connector.",
+      "description": "Read, search and crawl public web pages from Claude. Thirteen skills plus the AlterLab MCP connector.",
       "homepage": "https://alterlab.io/for-ai-agents",
       "category": "web"
     }

@@ -1,8 +1,30 @@
-# AlterLab for Claude
+# AlterLab Agent Skills
 
-AlterLab gives Claude live web pages as clean data. Ask for a page, a search, a whole site or named fields, and Claude picks the right AlterLab skill and returns Markdown, text, HTML or JSON. Pages that build their content with JavaScript load in a real browser.
+Give your AI agent live web data and reusable workflows. Read a page, search the web, extract named fields or monitor changes. Ask for a finished report, not just raw pages.
 
-## What is included
+## Install in Claude Code, Codex, Cursor and other supported agents
+
+```bash
+npx skills add RapierCraftStudios/alterlab-skills
+```
+
+For one workflow, install just that skill:
+
+```bash
+npx skills add RapierCraftStudios/alterlab-skills --skill alterlab-price-watch
+```
+
+Choose your agent and installation scope when prompted. See the [skills CLI documentation](https://skills.sh/docs/cli).
+
+## Start with a useful outcome
+
+| Skill | Ask your agent to | Output |
+|---|---|---|
+| [`alterlab-price-watch`](agent-skills/alterlab-price-watch/SKILL.md) | Monitor product pages and report price changes | Markdown report |
+| [`alterlab-rank-report`](agent-skills/alterlab-rank-report/SKILL.md) | Check keyword positions for your domain | CSV with positions and engine used |
+| [`alterlab-lead-list`](agent-skills/alterlab-lead-list/SKILL.md) | Collect publicly available company information from an authorized directory | Deduplicated CSV |
+
+## All skills
 
 | Skill | Use it to |
 |---|---|
@@ -15,15 +37,20 @@ AlterLab gives Claude live web pages as clean data. Ask for a page, a search, a 
 | `alterlab-research` | Get a report with sources |
 | `alterlab-knowledge` | Look up the AlterLab docs, free |
 | `alterlab-store` | Run a ready-made data product |
-| `alterlab-hands` | Work in your own signed-in accounts, with your approval |
+| `alterlab-hands` | Work in your own signed-in accounts, with your approval; see current availability in the docs |
+| `alterlab-price-watch` | Deliver a price-change report |
+| `alterlab-rank-report` | Deliver a keyword rank CSV |
+| `alterlab-lead-list` | Deliver a public company directory CSV |
 
 The plugin also connects the hosted AlterLab MCP server at `https://mcp.alterlab.io/mcp`.
 
 ## Set up
 
-1. Install the plugin.
-2. When Claude asks, sign in to AlterLab in your browser. New accounts get up to 5,000 free requests, with no card.
-3. The helper scripts in the skills call the AlterLab API directly. To use them, create a key in the [dashboard](https://alterlab.io/dashboard) and set it as `ALTERLAB_API_KEY`. The key is sent only to `api.alterlab.io`.
+1. Install the skills using the CLI above, or use the Claude Code plugin below.
+2. For direct API use, create a key in the [dashboard](https://alterlab.io/dashboard?utm_source=github&utm_medium=readme&utm_campaign=alterlab-skills) and set `ALTERLAB_API_KEY` in your shell; do not place it in source files. See the individual skill for the keyless trial and claim flow. New accounts get up to 5,000 free requests, with no card.
+3. The helper scripts in the skills call the AlterLab API directly. The key is sent only to `api.alterlab.io`.
+
+The Claude Code plugin additionally connects the hosted AlterLab MCP server; when prompted, sign in in your browser.
 
 To install from this repository in Claude Code:
 
@@ -40,9 +67,9 @@ To install from this repository in Claude Code:
 
 ## Cost and data
 
-You pay per successful request. Prices are on the [pricing page](https://alterlab.io/pricing). AlterLab receives the addresses, searches and options that Claude sends to it. See the [privacy policy](https://alterlab.io/privacy).
+You pay per successful request. Prices are on the [pricing page](https://alterlab.io/pricing). AlterLab receives the addresses, searches and options that your agent sends to it. See the [privacy policy](https://alterlab.io/privacy).
 
-Only collect data you are allowed to access, and follow each site's terms.
+Only collect data you are allowed to access, and follow each site's terms. Get approval before creating ongoing monitors or running large or separately billed jobs. Use lead lists only for lawful, consent-based outreach.
 
 ## Help
 

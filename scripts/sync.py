@@ -6,8 +6,8 @@ are fetched. Each SKILL.md is verified against its digest in the index.
 import hashlib
 import json
 import pathlib
+import re
 import sys
-import urllib.error
 import urllib.request
 
 BASE = "https://alterlab.io"
@@ -29,15 +29,21 @@ def main():
         body = get(s["url"])
         if "sha256:" + hashlib.sha256(body).hexdigest() != s["digest"]:
             sys.exit(f"digest mismatch for {name}")
+        # The generated, digest-verified skill declares the helper's actual
+        # filename. Skill slugs use hyphens; Python helper filenames may use
+        # underscores. A missing declared helper must fail the mirror job.
+        helpers = sorted(set(re.findall(rb"`scripts/([A-Za-z0-9_-]+\.py)`", body)))
+        helper_files = {}
+        for helper in helpers:
+            script = helper.decode("ascii")
+            helper_files[script] = get(f"{BASE}/agent-skills/{name}/scripts/{script}")
         d = ROOT / "agent-skills" / name
-        (d / "scripts").mkdir(parents=True, exist_ok=True)
+        d.mkdir(parents=True, exist_ok=True)
         (d / "SKILL.md").write_bytes(body)
-        script = name.split("-", 1)[1] + ".py"
-        try:
-            (d / "scripts" / script).write_bytes(get(f"{BASE}/agent-skills/{name}/scripts/{script}"))
-        except urllib.error.HTTPError as e:
-            if e.code != 404:
-                raise
+        for script, data in helper_files.items():
+            (d / "scripts").mkdir(parents=True, exist_ok=True)
+            (d / "scripts" / script).write_bytes(data)
 
 
-main()
+if __name__ == "__main__":
+    main()
