@@ -2,7 +2,7 @@
   "name": "alterlab-skills",
   "displayName": "AlterLab",
   "version": "1.0.0",
-  "description": "Read, search and crawl public web pages from Claude. Ten skills plus the AlterLab MCP connector.",
+  "description": "Read, search and crawl public web pages from Claude. Thirteen skills plus the AlterLab MCP connector.",
   "author": {
     "name": "AlterLab",
     "url": "https://alterlab.io"
